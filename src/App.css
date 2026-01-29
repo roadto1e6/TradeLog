@@ -1,0 +1,997 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 基础颜色 */
+  --bg-primary: #0b0e11;
+  --bg-secondary: #1e2329;
+  --bg-tertiary: #2b3139;
+  --bg-hover: #252a31;
+  --border-color: #2b3139;
+  --text-primary: #eaecef;
+  --text-secondary: #848e9c;
+  --text-tertiary: #5e6673;
+  --accent: #f0b90b;
+  --up: #0ecb81;
+  --down: #f6465d;
+
+  /* 渐变颜色 */
+  --gradient-accent: linear-gradient(135deg, #f0b90b 0%, #f8d12f 100%);
+  --gradient-up: linear-gradient(135deg, #0ecb81 0%, #14f195 100%);
+  --gradient-down: linear-gradient(135deg, #f6465d 0%, #ff6b81 100%);
+
+  /* 发光效果 */
+  --glow-accent: rgba(240, 185, 11, 0.3);
+  --glow-up: rgba(14, 203, 129, 0.3);
+  --glow-down: rgba(246, 70, 93, 0.3);
+
+  /* 阴影层级 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  /* 动画时间 */
+  --transition-fast: 150ms;
+  --transition-normal: 250ms;
+  --transition-slow: 400ms;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== 滚动条 ========== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3139;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4149;
+}
+
+/* ========== 表单元素 ========== */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ========== 动画关键帧 ========== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flashUp {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: var(--glow-up); }
+}
+
+@keyframes flashDown {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: var(--glow-down); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========== 动画工具类 ========== */
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUpFadeIn var(--transition-normal) ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDownFadeIn var(--transition-normal) ease-out;
+}
+
+.animate-flash-up {
+  animation: flashUp 0.6s ease-out;
+}
+
+.animate-flash-down {
+  animation: flashDown 0.6s ease-out;
+}
+
+.page-enter {
+  animation: slideUpFadeIn var(--transition-slow) ease-out;
+}
+
+/* ========== 基础颜色工具类 ========== */
+
+.text-up { color: #0ecb81; }
+.text-down { color: #f6465d; }
+.text-accent { color: var(--accent); }
+.bg-up { background-color: #0ecb81; }
+.bg-down { background-color: #f6465d; }
+.bg-up-soft { background-color: rgba(14, 203, 129, 0.1); }
+.bg-down-soft { background-color: rgba(246, 70, 93, 0.1); }
+
+/* ========== 骨架屏 ========== */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    #3a4149 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+.skeleton-text {
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.skeleton-title {
+  height: 24px;
+  width: 60%;
+}
+
+.skeleton-card {
+  height: 80px;
+  border-radius: 8px;
+}
+
+/* ========== 卡片样式 ========== */
+
+.card {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-normal) ease;
+}
+
+.card:hover {
+  border-color: #3b4149;
+  box-shadow: var(--shadow-md);
+}
+
+.card-glow {
+  position: relative;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all var(--transition-normal) ease;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3b4149 0%, transparent 50%, #3b4149 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+.card-profit {
+  border: 1px solid rgba(14, 203, 129, 0.3);
+  box-shadow: 0 0 20px var(--glow-up);
+}
+
+.card-loss {
+  border: 1px solid rgba(246, 70, 93, 0.3);
+  box-shadow: 0 0 20px var(--glow-down);
+}
+
+/* ========== 按钮样式 ========== */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-normal) ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 16px var(--glow-accent);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+}
+
+.btn-buy {
+  background: var(--down);
+  color: #fff;
+}
+
+.btn-buy:hover {
+  box-shadow: 0 4px 16px var(--glow-down);
+}
+
+.btn-sell {
+  background: var(--up);
+  color: #fff;
+}
+
+.btn-sell:hover {
+  box-shadow: 0 4px 16px var(--glow-up);
+}
+
+/* ========== 表格样式 ========== */
+
+.table-pro {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-pro thead tr {
+  background: var(--bg-tertiary);
+}
+
+.table-pro th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.table-pro th.text-right {
+  text-align: right;
+}
+
+.table-pro th.text-center {
+  text-align: center;
+}
+
+.table-pro tbody tr {
+  border-bottom: 1px solid var(--border-color);
+  transition: background var(--transition-fast);
+}
+
+.table-pro tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.table-pro tbody tr:hover td:first-child {
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+}
+
+.table-pro td {
+  padding: 12px 16px;
+  border-left: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.table-pro td.text-right {
+  text-align: right;
+}
+
+.table-pro td.text-center {
+  text-align: center;
+}
+
+/* ========== 输入框样式 ========== */
+
+.input-pro {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: all var(--transition-normal);
+  width: 100%;
+}
+
+.input-pro:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow-accent);
+}
+
+.input-pro::placeholder {
+  color: var(--text-tertiary);
+}
+
+.input-pro:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========== 模态框样式 ========== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: fadeIn var(--transition-fast) ease-out;
+}
+
+.modal-content {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  max-height: 90vh;
+  overflow: hidden;
+  animation: slideDownFadeIn var(--transition-normal) ease-out;
+}
+
+/* ========== 导航链接样式 ========== */
+
+.nav-link {
+  position: relative;
+  padding: 0 16px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* ========== 账户概览条 ========== */
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.account-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.account-bar-label {
+  color: var(--text-tertiary);
+}
+
+.account-bar-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========== 徽章样式 ========== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-up {
+  background: rgba(14, 203, 129, 0.15);
+  color: var(--up);
+}
+
+.badge-down {
+  background: rgba(246, 70, 93, 0.15);
+  color: var(--down);
+}
+
+.badge-neutral {
+  background: rgba(132, 142, 156, 0.15);
+  color: var(--text-secondary);
+}
+
+/* ========== 加载指示器 ========== */
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-sm {
+  width: 16px;
+  height: 16px;
+}
+
+.spinner-lg {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+/* ========== Toast 通知 ========== */
+
+.toast-container {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  animation: slideUpFadeIn var(--transition-normal) ease-out;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 280px;
+  pointer-events: auto;
+}
+
+.toast-success {
+  border-left: 3px solid var(--up);
+}
+
+.toast-error {
+  border-left: 3px solid var(--down);
+}
+
+.toast-info {
+  border-left: 3px solid var(--accent);
+}
+
+/* ========== K线图工具栏 (币安风格) ========== */
+
+.chart-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
+}
+
+/* 周期选择器容器 */
+.period-selector {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 周期分组 */
+.period-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.period-group-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  padding-right: 4px;
+}
+
+/* 按钮组容器 */
+.period-btn-group {
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+/* 周期按钮 - 标准尺寸 */
+.period-btn {
+  position: relative;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.period-btn:hover {
+  color: var(--text-primary);
+}
+
+.period-btn.active {
+  color: var(--accent);
+  background: var(--bg-tertiary);
+}
+
+.period-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* 周期按钮 - 小尺寸 */
+.period-btn-sm {
+  position: relative;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.period-btn-sm:hover {
+  color: var(--text-primary);
+}
+
+.period-btn-sm.active {
+  color: var(--accent);
+  background: rgba(240, 185, 11, 0.15);
+}
+
+/* 紧凑型周期选择器（单行显示） */
+.period-selector-compact {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.period-selector-compact .period-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.period-selector-compact .period-btn.active {
+  background: var(--bg-tertiary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.period-selector-compact .period-btn.active::after {
+  display: none;
+}
+
+/* ========== 日期选择器 ========== */
+
+.datepicker-container {
+  position: relative;
+  width: 100%;
+}
+
+.datepicker-input {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.datepicker-input:hover {
+  border-color: var(--border-color);
+}
+
+.datepicker-input:focus,
+.datepicker-input.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--glow-accent);
+  outline: none;
+}
+
+.datepicker-input .placeholder {
+  color: var(--text-tertiary);
+}
+
+.datepicker-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.datepicker-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+  min-width: 280px;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  animation: slideDownFadeIn var(--transition-normal) ease-out;
+}
+
+.datepicker-quick-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.datepicker-quick-actions button {
+  flex: 1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--bg-tertiary);
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.datepicker-quick-actions button:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.datepicker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.datepicker-nav {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.datepicker-nav:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.datepicker-nav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.datepicker-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.datepicker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+}
+
+.datepicker-weekday {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+.datepicker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.datepicker-day {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.datepicker-day.empty {
+  cursor: default;
+}
+
+.datepicker-day:not(.empty):hover {
+  background: var(--bg-tertiary);
+}
+
+.datepicker-day.today {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.datepicker-day.today::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.datepicker-day.selected {
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+.datepicker-day.selected:hover {
+  background: var(--accent);
+}
+
+.datepicker-day.selected.today::after {
+  background: var(--bg-primary);
+}
+
+/* ========== 筛选按钮组 ========== */
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.filter-btn.active {
+  color: var(--accent);
+  background: rgba(240, 185, 11, 0.1);
+  border-color: rgba(240, 185, 11, 0.3);
+}
+
+/* ========== 空状态 ========== */
+
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.empty-state-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  opacity: 0.5;
+}
+
+/* ========== 分组标题 ========== */
+
+.group-header {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ========== 标签页样式 ========== */
+
+.tab-item {
+  position: relative;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.tab-item:hover {
+  color: var(--text-primary);
+}
+
+.tab-item.active {
+  color: var(--text-primary);
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
